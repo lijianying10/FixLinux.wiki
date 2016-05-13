@@ -94,3 +94,33 @@ sudo docker run -d \
 
 
 ```
+
+
+最后Worker 的Image
+```
+gcr.io/google_containers/hyperkube-amd64              v1.2.1              6e7fff866c3a        6 weeks ago         316.7 MB
+gcr.io/google_containers/kubernetes-dashboard-amd64   v1.0.1              f33198caac8e        6 weeks ago         44.09 MB
+gcr.io/google_containers/pause                        2.0                 2b58359142b0        7 months ago        350.2 kB
+
+root@vultr:~# docker -H unix:///var/run/docker-bootstrap.sock images
+REPOSITORY               TAG                 IMAGE ID            CREATED             SIZE
+quay.io/coreos/flannel   0.5.5               1343f2599d6c        6 months ago        26.31 MB
+
+```
+
+
+```
+nginx                                      latest              3edcc5de5a79        9 days ago          182.8 MB
+rancher/server                             latest              f4543a372326        10 days ago         831.1 MB
+gcr.io/google_containers/hyperkube-amd64   v1.2.1              6e7fff866c3a        6 weeks ago         316.7 MB
+gcr.io/google_containers/pause             2.0                 2b58359142b0        7 months ago        350.2 kB
+
+root@vultr:~# docker -H unix:///var/run/docker-bootstrap.sock images
+REPOSITORY                            TAG                 IMAGE ID            CREATED             SIZE
+gcr.io/google_containers/etcd-amd64   2.2.1               3ae398308ded        3 months ago        28.19 MB
+quay.io/coreos/flannel                0.5.5               1343f2599d6c        6 months ago        26.31 MB
+
+```
+
+
+
