@@ -1,3 +1,4 @@
+```
 export MASTER_IP=104.207.158.250
 export K8S_VERSION=1.2.1
 export ETCD_VERSION=2.2.1
@@ -92,3 +93,4 @@ sudo docker run -d \
         --v=2
 
 
+```
