@@ -6,6 +6,7 @@ export FLANNEL_VERSION=0.5.5
 export FLANNEL_IFACE=eth0
 export FLANNEL_IPMASQ=true
 
+sudo sh -c 'docker daemon -H unix:///var/run/docker-bootstrap.sock -p /var/run/docker-bootstrap.pid --iptables=false --ip-masq=false --bridge=none --graph=/var/lib/docker-bootstrap 2> /var/log/docker-bootstrap.log 1> /dev/null &'
 
 docker -H unix:///var/run/docker-bootstrap.sock run -d -it \
     --net=host \
@@ -22,6 +23,7 @@ sudo docker -H unix:///var/run/docker-bootstrap.sock run --rm  \
     gcr.io/google_containers/etcd-amd64:${ETCD_VERSION} \
     etcdctl set /coreos.com/network/config '{ "Network": "10.1.0.0/16" }'
 
+【【【stop docker】】】
 
 sudo docker -H unix:///var/run/docker-bootstrap.sock run -d --name bootflannel \
     --net=host \
@@ -35,6 +37,35 @@ sudo docker -H unix:///var/run/docker-bootstrap.sock run -d --name bootflannel \
 sudo docker -H unix:///var/run/docker-bootstrap.sock exec bootflannel cat /run/flannel/subnet.env
 
 
+DOCKEROPT： --bip=${FLANNEL_SUBNET} --mtu=${FLANNEL_MTU}
+
+sudo /sbin/ifconfig docker0 down
+sudo brctl delbr docker0
+
+【【【start docker】】】
+
+sudo docker run \
+    --volume=/:/rootfs:ro \
+    --volume=/sys:/sys:ro \
+    --volume=/var/lib/docker/:/var/lib/docker:rw \
+    --volume=/var/lib/kubelet/:/var/lib/kubelet:rw \
+    --volume=/var/run:/var/run:rw \
+    --net=host \
+    --privileged=true \
+    --pid=host \
+    -d \
+    gcr.io/google_containers/hyperkube-amd64:v${K8S_VERSION} \
+    /hyperkube kubelet \
+        --allow-privileged=true \
+        --api-servers=http://localhost:8080 \
+        --v=2 \
+        --address=0.0.0.0 \
+        --enable-server \
+        --hostname-override=127.0.0.1 \
+        --config=/etc/kubernetes/manifests-multi \
+        --containerized \
+        --cluster-dns=10.0.0.10 \
+        --cluster-domain=cluster.local
 
 WORKER
 
